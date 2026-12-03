@@ -13,11 +13,11 @@ $flash=$_SESSION['flash']??null; unset($_SESSION['flash']);
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Make it a PizzaHub night. Explore our pizzas, choose your crust and toppings, and order your favorites for delivery.">
 <title><?= h(($pageTitle??'Hot. Fresh. Delivered.').' | PizzaHub') ?></title>
-<meta name="theme-color" content="#ffa31a">
+<meta name="theme-color" content="#1b1b1b">
 <link rel="icon" type="image/png" href="images/Icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=palette-1"><script src="js/site.js?v=palette-1" defer></script>
+<link rel="stylesheet" href="css/style.css?v=dark-1"><script src="js/site.js?v=dark-1" defer></script>
 </head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="container nav-wrap">

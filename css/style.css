@@ -1,21 +1,24 @@
 :root {
   --yellow: #ffa31a;
   --yellow-deep: #f29100;
-  --yellow-soft: #fff4e2;
+  --yellow-soft: #3b2c12;
   --gray: #808080;
   --charcoal: #292929;
   --black: #1b1b1b;
   --white: #fff;
-  --paper: #fff;
-  --ink: #1b1b1b;
-  --muted: #5e5e5e;
-  --line: #dedede;
-  --soft: #f5f5f5;
+  --paper: #1b1b1b;
+  --ink: #fff;
+  --muted: #b8b8b8;
+  --line: #404040;
+  --soft: #222;
   --max: 1200px;
   --radius: 14px;
-  --shadow: 0 6px 22px rgba(27,27,27,.07);
+  --shadow: none;
   --display: 'Archivo','Arial Narrow',Arial,sans-serif;
   --body: 'Archivo',Arial,sans-serif;
+  color-scheme: dark;
+  --raised: #333;
+  --deep: #141414;
 }
 * {
   box-sizing: border-box;
@@ -26,7 +29,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--black);
   color: var(--ink);
   font: 16px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
@@ -102,7 +105,7 @@ strong {
   display: inline-block;
   width: 26px;
   height: 3px;
-  background: var(--black);
+  background: var(--yellow);
   vertical-align: middle;
   margin-right: 8px;
 }
@@ -111,8 +114,8 @@ strong {
   left: 16px;
   top: -100px;
   z-index: 100;
-  background: var(--ink);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--black);
   padding: 12px 18px;
   border-radius: 8px;
 }
@@ -120,7 +123,7 @@ strong {
   top: 10px;
 }
 :focus-visible {
-  outline: 3px solid var(--black);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
 a, button {
@@ -148,18 +151,20 @@ a, button {
   background: var(--yellow-deep);
 }
 .btn-light {
-  background: white;
-  border-color: var(--line);
+  background: transparent;
+  border-color: #6b6b6b;
+  color: var(--ink);
 }
 .btn-light:hover {
-  background: var(--soft);
+  background: #3d3d3d;
 }
 .btn-outline {
   background: transparent;
-  border-color: #b3b3b3;
+  border-color: #6b6b6b;
+  color: var(--ink);
 }
 .btn-outline:hover {
-  background: var(--soft);
+  background: #3d3d3d;
 }
 .btn-lg {
   min-height: 54px;
@@ -174,21 +179,21 @@ a, button {
   width: 100%;
 }
 .btn-danger {
-  background: var(--black);
-  color: #fff;
+  background: #fff;
+  color: var(--black);
 }
 .btn-danger:hover {
-  background: #3d3d3d;
+  background: #d9d9d9;
 }
 .btn-danger-outline {
-  color: var(--black);
-  border-color: #b3b3b3;
-  background: #fff;
+  color: var(--ink);
+  border-color: #6b6b6b;
+  background: transparent;
 }
 .btn-danger-outline:hover {
-  background: var(--black);
-  border-color: var(--black);
-  color: #fff;
+  background: #fff;
+  border-color: #fff;
+  color: var(--black);
 }
 .text-link, .text-button {
   font-weight: 700;
@@ -200,7 +205,7 @@ a, button {
   text-underline-offset: 5px;
 }
 .text-link:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: #fff;
 }
 .text-button {
   border: 0;
@@ -217,7 +222,7 @@ a, button {
   font-weight: 600;
 }
 .back-link:hover {
-  color: var(--black);
+  color: #fff;
 }
 
 /* Shared navigation and feedback */
@@ -225,7 +230,7 @@ a, button {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #fff;
+  background: var(--black);
   border-bottom: 4px solid var(--yellow);
 }
 .nav-wrap {
@@ -278,15 +283,15 @@ a, button {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--black);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--black);
   border: 0;
   border-radius: 8px;
   padding: 11px 15px;
 }
 .cart-badge {
-  background: var(--yellow);
-  color: var(--black);
+  background: var(--black);
+  color: var(--yellow);
   display: inline-grid;
   place-items: center;
   min-width: 22px;
@@ -301,10 +306,11 @@ a, button {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
-  background: white;
+  border: 1px solid #6b6b6b;
+  background: transparent;
   border-radius: 8px;
   font-size: 1.4rem;
+  color: var(--ink);
 }
 .flash-wrap {
   padding-top: 18px;
@@ -322,17 +328,17 @@ a, button {
 .flash-success {
   background: var(--yellow-soft);
   border-color: var(--yellow);
-  color: var(--black);
+  color: var(--ink);
 }
 .flash-info {
-  background: var(--soft);
-  border-color: #c9c9c9;
-  color: var(--black);
+  background: var(--charcoal);
+  border-color: #6b6b6b;
+  color: var(--ink);
 }
 .flash-error {
-  background: var(--black);
-  border-color: var(--black);
-  color: #fff;
+  background: #fff;
+  border-color: #fff;
+  color: var(--black);
 }
 .flash-close {
   background: none;
@@ -346,7 +352,7 @@ a, button {
 /* Homepage */
 .hero {
   padding: 56px 0 64px;
-  background: var(--yellow);
+  background: var(--black) url(../images/slice-shape.svg) no-repeat left -120px bottom -150px/520px;
 }
 .hero-grid {
   display: grid;
@@ -363,15 +369,11 @@ a, button {
   margin: 0 0 24px;
 }
 .hero h1 span {
-  text-decoration: underline;
-  text-decoration-color: #fff;
-  text-decoration-thickness: .07em;
-  text-underline-offset: .1em;
-  text-decoration-skip-ink: none;
+  color: var(--yellow);
 }
 .hero-copy>p {
   font-size: 1.1rem;
-  color: var(--charcoal);
+  color: #d4d4d4;
   max-width: 420px;
   margin-bottom: 28px;
 }
@@ -390,6 +392,7 @@ a, button {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
+  text-decoration-color: var(--yellow);
 }
 .hero-secondary:hover {
   text-decoration-color: #fff;
@@ -420,9 +423,10 @@ a, button {
   justify-content: space-between;
   gap: 20px;
   padding: 16px 22px;
-  background: white;
+  background: var(--charcoal);
   border-radius: 12px;
-  box-shadow: 0 6px 22px rgba(27,27,27,.16);
+  box-shadow: 0 8px 26px rgba(0,0,0,.45);
+  border: 1px solid var(--line);
 }
 .hero-product-note small {
   display: block;
@@ -435,13 +439,14 @@ a, button {
 .hero-note-price {
   font-size: 1.3rem;
   font-weight: 800;
-  color: var(--black);
+  color: var(--yellow);
   white-space: nowrap;
   text-align: right;
   line-height: 1.2;
 }
 .hero-note-price small {
   font-weight: 400;
+  color: var(--muted);
 }
 .section-heading {
   display: flex;
@@ -482,12 +487,12 @@ a, button {
   flex-direction: column;
   min-width: 0;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--charcoal);
   border-radius: var(--radius);
   overflow: hidden;
 }
 .pizza-card:hover {
-  border-color: var(--black);
+  border-color: var(--yellow);
 }
 .pizza-art {
   display: block;
@@ -538,6 +543,7 @@ a, button {
 .card-bottom strong {
   font-size: 1.35rem;
   font-weight: 800;
+  color: var(--yellow);
 }
 .card-bottom .text-link {
   font-size: .85rem;
@@ -553,7 +559,7 @@ a, button {
   margin: 0;
 }
 .brand-story {
-  background: var(--black);
+  background: var(--charcoal);
   color: #fff;
   padding: 72px 0;
 }
@@ -637,6 +643,7 @@ a, button {
   background: var(--yellow);
   border-radius: 18px;
   overflow: hidden;
+  color: var(--black);
 }
 .cta-box h2 {
   font-size: clamp(2.3rem,3.6vw,3.1rem);
@@ -648,7 +655,7 @@ a, button {
 /* Catalog and customization */
 .page-hero {
   padding: 54px 0 48px;
-  background: var(--black) url(../images/slice-shape.svg) no-repeat right 4% top 50%/auto 150%;
+  background: var(--charcoal) url(../images/slice-shape-light.svg) no-repeat right 4% top 50%/auto 150%;
   color: #fff;
 }
 .page-hero.compact {
@@ -683,7 +690,7 @@ a, button {
   align-items: end;
   gap: 14px;
   padding: 24px;
-  background: white;
+  background: var(--charcoal);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -705,7 +712,7 @@ a, button {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
-  border: 1px solid #c9c9c9;
+  border: 1px solid var(--gray);
   border-radius: 7px;
   background: var(--paper);
   font-size: .86rem;
@@ -760,7 +767,7 @@ a, button {
 .price-chip {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--black);
+  color: var(--yellow);
   margin: 20px 0;
 }
 .custom-block {
@@ -793,16 +800,16 @@ a, button {
   flex: 1;
   border: 1px solid var(--line);
   padding: 12px;
-  background: white;
+  background: var(--charcoal);
   border-radius: 9px;
 }
 .option-card input:checked+span {
-  border-color: var(--black);
-  box-shadow: inset 0 0 0 1px var(--black);
+  border-color: var(--yellow);
+  box-shadow: inset 0 0 0 1px var(--yellow);
   background: var(--yellow-soft);
 }
 .option-card input:focus-visible+span {
-  outline: 3px solid var(--black);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
 .option-card b {
@@ -828,7 +835,7 @@ a, button {
   border-bottom: 1px solid var(--line);
   font-size: .9rem;
   cursor: pointer;
-  background: white;
+  background: var(--charcoal);
 }
 .check-row:last-child {
   border: 0;
@@ -839,19 +846,19 @@ a, button {
   gap: 10px;
 }
 .check-row input {
-  accent-color: var(--black);
+  accent-color: var(--yellow);
   width: 17px;
   height: 17px;
 }
 .quantity-input {
   max-width: 110px;
   padding: 10px 12px;
-  border: 1px solid #c9c9c9;
+  border: 1px solid var(--gray);
   border-radius: 8px;
-  background: white;
+  background: var(--black);
 }
 .order-summary {
-  background: var(--soft);
+  background: var(--charcoal);
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 22px;
@@ -909,7 +916,7 @@ a, button {
   object-fit: cover;
 }
 .auth-card, .checkout-form-card {
-  background: #fff;
+  background: var(--charcoal);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 32px;
@@ -948,7 +955,7 @@ a, button {
   min-width: 0;
   min-height: 47px;
   padding: 12px 13px;
-  border: 1px solid #c9c9c9;
+  border: 1px solid var(--gray);
   background: var(--paper);
   border-radius: 8px;
   line-height: 1.4;
@@ -958,7 +965,7 @@ a, button {
   min-height: 100px;
 }
 .form-stack input:focus, .form-stack textarea:focus, .form-stack select:focus {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--yellow);
   outline-offset: 1px;
 }
 .form-stack small {
@@ -998,18 +1005,18 @@ a, button {
   height: 35px;
   border: 0;
   background: transparent;
-  color: var(--black);
+  color: var(--ink);
   padding: 0 8px;
   font-size: .75rem;
   font-weight: 700;
 }
 .form-alert {
   padding: 16px;
-  border: 1px solid var(--black);
+  border: 1px solid var(--yellow);
   border-left: 6px solid var(--yellow);
   border-radius: 8px;
-  background: #fff;
-  color: var(--black);
+  background: var(--black);
+  color: var(--ink);
   margin: 20px 0;
   font-size: .88rem;
 }
@@ -1047,7 +1054,7 @@ a, button {
 }
 .stat-card {
   padding: 18px;
-  background: var(--soft);
+  background: var(--charcoal);
   border-radius: 12px;
   margin-bottom: 25px;
 }
@@ -1141,10 +1148,10 @@ a, button {
 .qty-control {
   display: flex;
   align-items: center;
-  border: 1px solid #c9c9c9;
+  border: 1px solid #6b6b6b;
   border-radius: 8px;
   overflow: hidden;
-  background: white;
+  background: transparent;
 }
 .qty-control button {
   display: grid;
@@ -1156,7 +1163,7 @@ a, button {
   font-size: .9rem;
 }
 .qty-control button:hover:not(:disabled) {
-  background: var(--soft);
+  background: #3d3d3d;
 }
 .qty-control span {
   min-width: 30px;
@@ -1189,7 +1196,7 @@ a, button {
 .summary-card {
   position: sticky;
   top: 116px;
-  background: white;
+  background: var(--charcoal);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 26px;
@@ -1253,7 +1260,7 @@ a, button {
   cursor: pointer;
 }
 .payment-card input {
-  accent-color: var(--black);
+  accent-color: var(--yellow);
   margin-top: 5px;
   width: 16px;
   height: 16px;
@@ -1297,7 +1304,7 @@ a, button {
   text-align: center;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: white;
+  background: var(--charcoal);
 }
 .empty-state h1, .empty-state h2 {
   font-size: clamp(2rem,4vw,2.8rem);
@@ -1354,7 +1361,7 @@ a, button {
 }
 .order-card {
   border: 1px solid var(--line);
-  background: white;
+  background: var(--charcoal);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -1442,6 +1449,7 @@ a, button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   margin-top: 22px;
+  background: var(--charcoal);
 }
 .delivery-details h3 {
   font-size: 1rem;
@@ -1490,7 +1498,7 @@ a, button {
 .crud-table-wrap {
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--charcoal);
   overflow: hidden;
 }
 .crud-table {
@@ -1504,7 +1512,7 @@ a, button {
   font-weight: 700;
 }
 .crud-table th {
-  background: var(--charcoal);
+  background: var(--raised);
   color: #fff;
   font-size: .8rem;
   font-weight: 600;
@@ -1540,6 +1548,7 @@ a, button {
   font-size: .85rem;
   white-space: nowrap;
   font-weight: 700;
+  color: var(--yellow);
 }
 .crud-actions {
   display: flex;
@@ -1595,7 +1604,7 @@ a, button {
 }
 .staff-order-details {
   padding: 22px;
-  background: var(--soft);
+  background: var(--charcoal);
   border: 1px solid var(--line);
   border-radius: 12px;
   margin-top: 8px;
@@ -1623,7 +1632,7 @@ a, button {
 /* Footer */
 .site-footer {
   padding: 58px 0 0;
-  background: var(--black) url(../images/slice-shape.svg) no-repeat right -60px bottom -40px/340px;
+  background: var(--deep) url(../images/slice-shape.svg) no-repeat right -60px bottom -40px/340px;
   color: #fff;
 }
 .footer-grid {
@@ -1711,7 +1720,7 @@ a, button {
   background: #3d3d3d;
 }
 .main-nav .cart-link:hover, .main-nav .cart-link[aria-current=page] {
-  background: #3d3d3d;
+  background: var(--yellow-deep);
   box-shadow: none;
 }
 .page-hero :focus-visible, .brand-story :focus-visible, .site-footer :focus-visible {
@@ -1737,7 +1746,8 @@ a, button {
 
 /* Facts under the hero */
 .perks {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--charcoal);
 }
 .perks-grid {
   display: grid;
@@ -1764,8 +1774,8 @@ a, button {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: var(--black);
-  color: var(--yellow);
+  background: var(--yellow);
+  color: var(--black);
   font-size: 1.55rem;
 }
 .perks-grid strong {
@@ -1807,11 +1817,21 @@ a, button {
 }
 
 /* Small layout helpers */
+.cta-box :focus-visible {
+  outline-color: var(--black);
+}
+.summary-total strong, .summary-line.total strong, .order-footer strong {
+  color: var(--yellow);
+}
+::placeholder {
+  color: #a6a6a6;
+  opacity: 1;
+}
 .search-field .icon {
   position: absolute;
   left: 13px;
   bottom: 14px;
-  color: var(--gray);
+  color: #a6a6a6;
   pointer-events: none;
 }
 .menu-filter .search-field input {
@@ -1903,9 +1923,8 @@ a, button {
     right: 0;
     top: 100%;
     padding: 16px 20px 20px;
-    background: var(--paper);
+    background: var(--charcoal);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 15px 20px rgba(27,27,27,.06);
   }
   .main-nav.open {
     display: flex;
