@@ -2,12 +2,13 @@
 require_once __DIR__ . '/account.php';
 requireAdmin();
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/photos.php';
 function pizzaImages(): array {
     $images = [];
     foreach (glob(__DIR__ . '/../images/*_pizza.png') as $path) {
         $images['images/' . basename($path)] = ucwords(str_replace('_', ' ', pathinfo($path, PATHINFO_FILENAME)));
     }
-    return $images;
+    return $images + uploadedPhotos();
 }
 function pizzaInput(): array {
     return [
@@ -24,8 +25,30 @@ function validatePizza(array $pizza): array {
     if (!preg_match('/^\d{1,6}(?:\.\d{1,2})?$/D', $pizza['price']) || (float)$pizza['price'] <= 0 || (float)$pizza['price'] > 999999.99) {
         $errors[] = 'Price must be from 0.01 to 999,999.99, with at most two decimal places.';
     }
-    if (!array_key_exists($pizza['image'], pizzaImages())) $errors[] = 'Choose one of the available pizza images.';
+    // An uploaded photo is checked by savePhoto(), so it replaces the choice from the list.
+    if (!photoWasSent() && !array_key_exists($pizza['image'], pizzaImages())) $errors[] = 'Upload a photo or choose one from the list.';
     return $errors;
+}
+// Checks the form and saves its photo, if there is one. Returns the path of a newly saved photo.
+function readPizzaForm(array &$pizza, array &$errors): ?string {
+    if (formWasTooLarge()) { $errors[] = 'The photo is too large. Use one that is 5 MB or smaller.'; return null; }
+    verifyCsrf();
+    $chosen = $pizza['image'];
+    $pizza = pizzaInput();
+    $errors = validatePizza($pizza);
+    if (!photoWasSent()) return null;
+    $photo = null;
+    if (!$errors) {
+        $error = '';
+        $photo = savePhoto($pizza['name'], $error);
+        if ($photo === null) $errors[] = $error;
+        else $pizza['image'] = $photo;
+    }
+    if ($photo === null) {
+        $errors[] = 'Choose your photo again before you save.';
+        if (!array_key_exists($pizza['image'], pizzaImages())) $pizza['image'] = $chosen;
+    }
+    return $photo;
 }
 function findPizza(): array {
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);

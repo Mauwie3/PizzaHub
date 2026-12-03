@@ -17,7 +17,7 @@ $flash=$_SESSION['flash']??null; unset($_SESSION['flash']);
 <link rel="icon" type="image/png" href="images/Icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=dark-1"><script src="js/site.js?v=dark-1" defer></script>
+<link rel="stylesheet" href="css/style.css?v=dark-2"><script src="js/site.js?v=dark-2" defer></script>
 </head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="container nav-wrap">

@@ -5,9 +5,7 @@ $isEdit = false;
 $errors = [];
 $pizza = ['name'=>'', 'description'=>'', 'price'=>'', 'image'=>''];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verifyCsrf();
-    $pizza = pizzaInput();
-    $errors = validatePizza($pizza);
+    $newPhoto = readPizzaForm($pizza, $errors);
     if (!$errors) {
         try {
             // CREATE: save a new pizza permanently in MySQL.
@@ -16,7 +14,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash'] = ['type'=>'success', 'message'=>'Pizza added successfully.'];
             header('Location: view.php');
             exit;
-        } catch (PDOException $error) { $errors[] = saveError($error); }
+        } catch (PDOException $error) {
+            $errors[] = saveError($error);
+            removePhoto($newPhoto);
+            if ($newPhoto !== null) { $pizza['image'] = ''; $errors[] = 'Choose your photo again before you save.'; }
+        }
     }
     http_response_code(422);
 }

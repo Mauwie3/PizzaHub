@@ -9,7 +9,7 @@ A pizza ordering website made with PHP and MySQL.
 - Browse and search the menu, choose a size, crust and toppings, and add pizzas to a cart
 - Create an account, log in, and place cash-on-delivery orders
 - See your past orders and save your delivery details
-- Admin pages to add, edit and delete pizzas, and to update orders
+- Admin pages to add, edit and delete pizzas, upload pizza photos, and update orders
 
 ## Set it up
 

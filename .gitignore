@@ -3,3 +3,6 @@ config/database.php
 *.log
 *.zip
 *.bak
+# Photos uploaded on the live site
+images/uploads/*
+!images/uploads/.htaccess

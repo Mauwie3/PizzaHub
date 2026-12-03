@@ -2,13 +2,12 @@
 require_once __DIR__ . '/includes/crud.php';
 $pizza = findPizza();
 $id = (int)$pizza['id'];
+$savedImage = $pizza['image'];
 $pageTitle = 'Edit pizza.';
 $isEdit = true;
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verifyCsrf();
-    $pizza = pizzaInput();
-    $errors = validatePizza($pizza);
+    $newPhoto = readPizzaForm($pizza, $errors);
     if (!$errors) {
         try {
             // UPDATE: only the selected record changes.
@@ -17,7 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash'] = ['type'=>'success', 'message'=>'Pizza updated successfully.'];
             header('Location: view.php');
             exit;
-        } catch (PDOException $error) { $errors[] = saveError($error); }
+        } catch (PDOException $error) {
+            $errors[] = saveError($error);
+            removePhoto($newPhoto);
+            if ($newPhoto !== null) { $pizza['image'] = $savedImage; $errors[] = 'Choose your photo again before you save.'; }
+        }
     }
     http_response_code(422);
 }

@@ -1,0 +1,8 @@
+Options -Indexes
+Require all denied
+<FilesMatch "^[a-z0-9_]+\.(jpg|png|webp)$">
+    Require all granted
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options nosniff
+</IfModule>
