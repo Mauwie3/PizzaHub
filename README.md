@@ -23,3 +23,9 @@ You need PHP 8.1 or newer and MySQL or MariaDB. The site must be at the top of i
    ```sql
    UPDATE users SET role = 'admin' WHERE username = 'your_username';
    ```
+
+## Credits
+
+- Icons: [Phosphor Icons](https://phosphoricons.com), MIT License
+- Font: [Archivo](https://fonts.google.com/specimen/Archivo), SIL Open Font License
+- Photos: [brick oven](https://www.rawpixel.com/image/5901766/photo-image-public-domain-fire-pizza) and [pepperoni pizza](https://www.rawpixel.com/image/5914811/image-public-domain-fire-food), public domain (CC0)

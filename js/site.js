@@ -25,12 +25,12 @@
   document.querySelectorAll('form[data-submit-lock]').forEach(form => form.addEventListener('submit', event => {
     if (form.dataset.busy) { event.preventDefault(); return; }
     form.dataset.busy = 'true';
-    form.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = true; button.dataset.originalText = button.textContent; button.textContent = 'Please wait…'; });
+    form.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = true; button.originalContent = [...button.childNodes]; button.textContent = 'Please wait…'; });
   }));
   window.addEventListener('pageshow', () => {
     document.querySelectorAll('form[data-submit-lock]').forEach(form => {
       delete form.dataset.busy;
-      form.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = false; if (button.dataset.originalText) button.textContent = button.dataset.originalText; });
+      form.querySelectorAll('button[type="submit"]').forEach(button => { button.disabled = false; if (button.originalContent) button.replaceChildren(...button.originalContent); });
     });
   });
 })();

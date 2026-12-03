@@ -32,7 +32,7 @@ require_once __DIR__ . '/includes/header.php';
   <?php if ($error): ?><div class="form-alert" role="alert"><?= h($error) ?></div><?php endif; ?>
   <form method="post" action="delete.php?id=<?= (int)$pizza['id'] ?>" class="crud-actions">
     <input type="hidden" name="csrf_token" value="<?= h($_SESSION['csrf_token']) ?>">
-    <button class="btn btn-danger" type="submit" name="confirm" value="delete">Delete Pizza</button><a class="btn btn-light" href="view.php">Cancel</a>
+    <button class="btn btn-danger" type="submit" name="confirm" value="delete"><?= icon('trash') ?>Delete Pizza</button><a class="btn btn-light" href="view.php">Cancel</a>
   </form>
 </div></section>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

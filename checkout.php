@@ -51,17 +51,17 @@ $_SESSION['checkout_tokens']=array_slice($_SESSION['checkout_tokens'],-10,null,t
 $totals=cartTotals();
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="page-hero compact"><div class="container"><a class="back-link" href="cart.php">← Back to cart</a><span class="eyebrow">The last little step</span><h1>Let’s make it a pizza night.</h1><p>Check your details. We’ll take it from here.</p></div></section>
+<section class="page-hero compact"><div class="container"><a class="back-link" href="cart.php"><?= icon('arrow-left') ?>Back to cart</a><span class="eyebrow">The last little step</span><h1>Let’s make it a pizza night.</h1><p>Check your details. We’ll take it from here.</p></div></section>
 <section class="section"><div class="container checkout-layout">
  <div class="checkout-form-card"><h2>Where are we delivering?</h2><p class="muted">All fields are required.</p><?php require __DIR__ . '/includes/form_errors.php'; ?>
  <form method="post" action="checkout.php" class="form-stack" data-submit-lock><?= csrfField() ?><input type="hidden" name="checkout_token" value="<?= h($token) ?>">
  <label>Full name<input name="full_name" value="<?= h($fullName) ?>" minlength="2" maxlength="100" autocomplete="name" required></label>
  <label>Contact number<input name="phone" type="tel" value="<?= h($phone) ?>" minlength="7" maxlength="24" autocomplete="tel" required><small>So we can contact you about your delivery.</small></label>
  <label>Delivery address<textarea name="address" rows="4" minlength="10" maxlength="500" autocomplete="street-address" required><?= h($address) ?></textarea><small>House or unit number, street, barangay, and city.</small></label>
- <div class="payment-section"><h3>How would you like to pay?</h3><label class="payment-card"><input type="radio" name="payment_method" value="Cash on Delivery" checked required><span><b>Cash on delivery</b><small>Pay <?= formatPeso($totals['total']) ?> when your order arrives.</small></span></label></div>
+ <div class="payment-section"><h3>How would you like to pay?</h3><label class="payment-card"><input type="radio" name="payment_method" value="Cash on Delivery" checked required><span><b><?= icon('money') ?>Cash on delivery</b><small>Pay <?= formatPeso($totals['total']) ?> when your order arrives.</small></span></label></div>
  <button type="submit" class="btn btn-primary btn-lg btn-block">Place Order · <?= formatPeso($totals['total']) ?></button><p class="small-note">Review your address and total before placing your order.</p>
  </form></div>
- <aside class="summary-card checkout-summary"><span class="eyebrow">Made for you</span><h2>Your order</h2>
+ <aside class="summary-card checkout-summary"><h2>Your order</h2>
  <?php foreach ($_SESSION['cart'] as $item): ?><div class="mini-item"><img src="<?= h($item['image']) ?>" alt=""><div><strong><?= h($item['name']) ?></strong><small><?= h($item['size']) ?> · <?= h($item['crust']) ?></small><?php if ($item['toppings']): ?><small><?= h(implode(', ',$item['toppings'])) ?></small><?php endif; ?><small><?= (int)$item['quantity'] ?> × <?= formatPeso($item['unit_price']) ?></small></div><strong><?= formatPeso($item['unit_price']*$item['quantity']) ?></strong></div><?php endforeach; ?>
  <div class="summary-line"><span>Subtotal</span><strong><?= formatPeso($totals['subtotal']) ?></strong></div><div class="summary-line"><span>Delivery</span><strong><?= formatPeso($totals['delivery_fee']) ?></strong></div><div class="summary-line total"><span>Total</span><strong><?= formatPeso($totals['total']) ?></strong></div><a class="text-link summary-edit" href="cart.php">Edit your order</a>
  </aside>

@@ -41,7 +41,7 @@ require_once __DIR__ . '/includes/header.php';
 <section class="product-section">
   <div class="container product-layout">
     <div class="product-visual">
-      <a class="back-link" href="menu.php">← Back to menu</a>
+      <a class="back-link" href="menu.php"><?= icon('arrow-left') ?>Back to menu</a>
       <div class="product-art"><img src="<?= h($pizza['image']) ?>" alt="<?= h($pizza['name']) ?>"></div>
     </div>
     <div class="product-info">
@@ -71,7 +71,7 @@ require_once __DIR__ . '/includes/header.php';
           <div><span>Quantity</span><strong id="summary-quantity">1</strong></div>
           <div class="summary-total"><span>Total</span><strong id="summary-total"><?= formatPeso($pizza['price']) ?></strong></div>
         </div>
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Add to Cart</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit"><?= icon('shopping-cart-simple') ?>Add to Cart</button>
       </form>
     </div>
   </div>

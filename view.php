@@ -12,8 +12,8 @@ require_once __DIR__ . '/includes/header.php';
 <section class="page-hero compact"><div class="container"><span class="eyebrow">PizzaHub management</span><h1>Manage pizzas.</h1><p>Keep the menu fresh. Add a pizza, change its details, or remove it from the menu.</p></div></section>
 <section class="section"><div class="container">
   <div class="crud-toolbar">
-    <form class="crud-search" method="get" action="view.php"><label for="search">Search pizzas</label><div><input id="search" type="search" name="q" maxlength="100" value="<?= h($search) ?>" placeholder="Name or description"><button class="btn btn-light" type="submit">Search</button><?php if ($search !== ''): ?><a class="text-link" href="view.php">Clear</a><?php endif; ?></div></form>
-    <a class="btn btn-primary" href="add.php">+ Add Pizza</a>
+    <form class="crud-search" method="get" action="view.php"><label for="search">Search pizzas</label><div><input id="search" type="search" name="q" maxlength="100" value="<?= h($search) ?>" placeholder="Name or description"><button class="btn btn-light" type="submit"><?= icon('magnifying-glass') ?>Search</button><?php if ($search !== ''): ?><a class="text-link" href="view.php">Clear</a><?php endif; ?></div></form>
+    <a class="btn btn-primary" href="add.php"><?= icon('plus') ?>Add Pizza</a>
   </div>
   <p class="muted" role="status"><?= count($records) ?> <?= count($records) === 1 ? 'pizza' : 'pizzas' ?><?= $search !== '' ? ' matching “' . h($search) . '”' : ' on the menu' ?></p>
   <?php if (!$records): ?>
@@ -21,7 +21,7 @@ require_once __DIR__ . '/includes/header.php';
   <?php else: ?>
     <div class="crud-table-wrap" tabindex="0" role="region" aria-label="Pizza records"><table class="crud-table"><caption class="crud-caption">Pizza menu records</caption><thead><tr><th scope="col">ID</th><th scope="col">Pizza</th><th scope="col">Description</th><th scope="col">Base price</th><th scope="col">Actions</th></tr></thead><tbody>
     <?php foreach ($records as $record): ?>
-      <tr><td>#<?= (int)$record['id'] ?></td><td><div class="crud-product"><img src="<?= h($record['image']) ?>" alt=""><strong><?= h($record['name']) ?></strong></div></td><td class="crud-description"><?= h($record['description']) ?></td><td class="crud-price"><?= formatPeso($record['price']) ?></td><td><div class="crud-actions"><a class="btn btn-light btn-sm" href="edit.php?id=<?= (int)$record['id'] ?>" aria-label="Edit <?= h($record['name']) ?>">Edit</a><a class="btn btn-danger-outline btn-sm" href="delete.php?id=<?= (int)$record['id'] ?>" aria-label="Delete <?= h($record['name']) ?>">Delete</a></div></td></tr>
+      <tr><td>#<?= (int)$record['id'] ?></td><td><div class="crud-product"><img src="<?= h($record['image']) ?>" alt=""><strong><?= h($record['name']) ?></strong></div></td><td class="crud-description"><?= h($record['description']) ?></td><td class="crud-price"><?= formatPeso($record['price']) ?></td><td><div class="crud-actions"><a class="btn btn-light btn-sm" href="edit.php?id=<?= (int)$record['id'] ?>" aria-label="Edit <?= h($record['name']) ?>"><?= icon('pencil-simple') ?>Edit</a><a class="btn btn-danger-outline btn-sm" href="delete.php?id=<?= (int)$record['id'] ?>" aria-label="Delete <?= h($record['name']) ?>"><?= icon('trash') ?>Delete</a></div></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
   <?php endif; ?>
