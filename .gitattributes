@@ -1,0 +1,4 @@
+# Keep line endings the same on every computer
+* text=auto
+*.png binary
+*.webp binary
