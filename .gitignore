@@ -1,0 +1,5 @@
+# Holds the real database password
+config/database.php
+*.log
+*.zip
+*.bak

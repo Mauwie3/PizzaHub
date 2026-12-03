@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /error.php?code=404
+ErrorDocument 403 /error.php?code=403
+<FilesMatch "\.(sql|md|log|zip|bak|ini)$">
+    Require all denied
+</FilesMatch>
+
+# Send the smaller WebP picture when the browser supports it. The PNG stays as the backup.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME} ^(.+)\.png$
+    RewriteCond %1.webp -f
+    RewriteRule ^(images/[A-Za-z0-9_]+)\.png$ $1.webp [T=image/webp,L]
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(png|webp)$">
+        Header merge Vary Accept
+    </FilesMatch>
+</IfModule>

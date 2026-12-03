@@ -1,0 +1,25 @@
+# PizzaHub
+
+A pizza ordering website made with PHP and MySQL.
+
+**Live site:** https://mauwie-pizzahub.alwaysdata.net
+
+## Features
+
+- Browse and search the menu, choose a size, crust and toppings, and add pizzas to a cart
+- Create an account, log in, and place cash-on-delivery orders
+- See your past orders and save your delivery details
+- Admin pages to add, edit and delete pizzas, and to update orders
+
+## Set it up
+
+You need PHP 8.1 or newer and MySQL or MariaDB. The site must be at the top of its web address, not in a subfolder.
+
+1. Create a database named `pizzahub` and import `database/pizzahub.sql`.
+2. Copy `config/database.example.php` to `config/database.php` and put in your database settings.
+3. Open the site and create an account.
+4. To make that account an admin, run this in phpMyAdmin with your own username:
+
+   ```sql
+   UPDATE users SET role = 'admin' WHERE username = 'your_username';
+   ```
