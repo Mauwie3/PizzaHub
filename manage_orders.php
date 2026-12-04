@@ -20,6 +20,7 @@ $orders=database()->query('SELECT * FROM orders ORDER BY id DESC')->fetchAll();
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="page-hero compact"><div class="container"><span class="eyebrow">PizzaHub team</span><h1>Manage orders.</h1><p>Review incoming orders and keep customers informed.</p></div></section>
+<?php require __DIR__ . '/includes/team_nav.php'; ?>
 <section class="section"><div class="container narrow-content"><?php require __DIR__ . '/includes/form_errors.php'; ?>
 <?php if (!$orders): ?><div class="empty-state"><h2>No orders yet.</h2><p>New customer orders will appear here.</p></div><?php endif; ?>
 <div class="orders-list"><?php foreach ($orders as $order): ?><div class="staff-order"><?php $order['items']=orderItems((int)$order['id']); $hideReceiptLink=true; require __DIR__ . '/includes/order_card.php'; ?><div class="staff-order-details"><h3><?= h($order['customer_name']) ?></h3><p><?= h($order['phone']) ?><br><?= nl2br(h($order['address'])) ?></p>

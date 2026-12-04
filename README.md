@@ -10,6 +10,7 @@ A pizza ordering website made with PHP and MySQL.
 - Create an account, log in, and place cash-on-delivery orders
 - See your past orders and save your delivery details
 - Admin pages to add, edit and delete pizzas, upload pizza photos, and update orders
+- A team dashboard with sales, best sellers, every order in one table, and a CSV download
 
 ## Set it up
 

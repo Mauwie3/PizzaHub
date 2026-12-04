@@ -10,6 +10,7 @@ $records = $query->fetchAll();
 require_once __DIR__ . '/includes/header.php';
 ?>
 <section class="page-hero compact"><div class="container"><span class="eyebrow">PizzaHub management</span><h1>Manage pizzas.</h1><p>Keep the menu fresh. Add a pizza, change its details, or remove it from the menu.</p></div></section>
+<?php require __DIR__ . '/includes/team_nav.php'; ?>
 <section class="section"><div class="container">
   <div class="crud-toolbar">
     <form class="crud-search" method="get" action="view.php"><label for="search">Search pizzas</label><div><input id="search" type="search" name="q" maxlength="100" value="<?= h($search) ?>" placeholder="Name or description"><button class="btn btn-light" type="submit"><?= icon('magnifying-glass') ?>Search</button><?php if ($search !== ''): ?><a class="text-link" href="view.php">Clear</a><?php endif; ?></div></form>

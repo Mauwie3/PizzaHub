@@ -13,7 +13,7 @@ function redirect(string $route): never { header('Location: ' . $route, true, 30
 function friendlyError(int $status, string $title, string $message): never {
     while (ob_get_level()) ob_end_clean();
     http_response_code($status);
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($title).' | PizzaHub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap"><link rel="stylesheet" href="/css/style.css?v=dark-2"></head><body><main class="error-shell"><a class="brand" href="/index.php"><img class="brand-logo" src="/images/Icon.png?v=2" alt="PizzaHub"><strong>PizzaHub</strong></a><div class="empty-state"><span class="eyebrow">A little interruption</span><h1>'.h($title).'</h1><p>'.h($message).'</p><a class="btn btn-primary" href="/index.php">Back to Home</a></div></main></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($title).' | PizzaHub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap"><link rel="stylesheet" href="/css/style.css?v=dark-3"></head><body><main class="error-shell"><a class="brand" href="/index.php"><img class="brand-logo" src="/images/Icon.png?v=2" alt="PizzaHub"><strong>PizzaHub</strong></a><div class="empty-state"><span class="eyebrow">A little interruption</span><h1>'.h($title).'</h1><p>'.h($message).'</p><a class="btn btn-primary" href="/index.php">Back to Home</a></div></main></body></html>';
     exit;
 }
 set_exception_handler(function(Throwable $error): void {
@@ -61,5 +61,5 @@ function consumeActionToken(): bool {
 }
 function flash(string $message, string $type='success'): void { $_SESSION['flash']=['message'=>$message,'type'=>$type]; }
 function safeNext(string $next): string {
-    return in_array($next, ['checkout.php','cart.php','profile.php','orders.php','view.php','manage_orders.php'], true) ? $next : 'index.php';
+    return in_array($next, ['checkout.php','cart.php','profile.php','orders.php','view.php','manage_orders.php','dashboard.php'], true) ? $next : 'index.php';
 }
