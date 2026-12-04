@@ -9,10 +9,10 @@ require __DIR__ . '/includes/header.php';
  <div class="hero-media"><div class="hero-image-frame"><img class="hero-pizza-image" src="<?= h($heroPizza['image']??'images/meat_lovers_pizza.png') ?>" alt="<?= h($heroPizza['name']??'Freshly baked pizza') ?>" fetchpriority="high" width="900" height="600"></div><?php if ($heroPizza): ?><a class="hero-product-note" href="product.php?id=<?= (int)$heroPizza['id'] ?>"><span><small>Meet your next favorite</small><strong><?= h($heroPizza['name']) ?></strong></span><span class="hero-note-price"><?= formatPeso($heroPizza['price']) ?><small>from</small></span></a><?php endif; ?></div>
 </div></section>
 <section class="perks" aria-label="Good to know"><ul class="container perks-grid">
- <li><span class="perk-icon"><?= icon('cooking-pot') ?></span><span><strong>Made to order</strong><small>Baked the way you choose it</small></span></li>
- <li><span class="perk-icon"><?= icon('moped') ?></span><span><strong>₱50 delivery</strong><small>One flat fee per order</small></span></li>
- <li><span class="perk-icon"><?= icon('money') ?></span><span><strong>Cash on delivery</strong><small>Pay when it arrives</small></span></li>
- <li><span class="perk-icon"><?= icon('pizza') ?></span><span><strong>Three sizes</strong><small>Two crusts and extra toppings</small></span></li>
+ <li><span class="perk-icon"><?= icon('cooking-pot') ?></span><span><strong>Made to order</strong></span></li>
+ <li><span class="perk-icon"><?= icon('moped') ?></span><span><strong>₱50 delivery</strong></span></li>
+ <li><span class="perk-icon"><?= icon('money') ?></span><span><strong>Cash on delivery</strong></span></li>
+ <li><span class="perk-icon"><?= icon('pizza') ?></span><span><strong>Three sizes</strong></span></li>
 </ul></section>
 <section class="section" id="favorites"><div class="container"><div class="section-heading"><div><h2>Find your kind of pizza.</h2><p>Classic flavors, generous toppings, and something for everyone.</p></div><a class="text-link" href="menu.php">Explore the full menu<?= icon('arrow-right') ?></a></div>
 <div class="pizza-grid featured-grid"><?php foreach (array_slice($pizzas,0,3,true) as $pizza) require __DIR__ . '/includes/product_card.php'; ?></div><?php if (!$pizzas): ?><div class="empty-state"><h3>Something delicious is on its way.</h3><p>No pizzas are available right now. Please check back soon.</p></div><?php endif; ?></div></section>

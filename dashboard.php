@@ -111,11 +111,11 @@ $statusClass = fn(string $status) => ['Completed' => ' is-done', 'Cancelled' => 
 $pesoRound = fn(float $value) => '₱' . number_format($value);
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="page-hero compact"><div class="container"><span class="eyebrow">PizzaHub team</span><h1>Dashboard.</h1><p>Your orders and sales at a glance. Cancelled orders are not counted as sales.</p></div></section>
+<section class="page-hero compact"><div class="container"><span class="eyebrow">PizzaHub team</span><h1>Dashboard.</h1></div></section>
 <?php require __DIR__ . '/includes/team_nav.php'; ?>
 <section class="section dashboard"><div class="container">
 <?php if ($openOrders): ?>
-  <div class="dash-alert"><span><?= icon('receipt') ?><strong><?= $openOrders ?> <?= $openOrders === 1 ? 'order needs' : 'orders need' ?> action</strong> Received, preparing, or out for delivery.</span><a class="btn btn-primary btn-sm" href="manage_orders.php">Manage Orders <?= icon('arrow-right') ?></a></div>
+  <div class="dash-alert"><span><?= icon('receipt') ?><strong><?= $openOrders ?> <?= $openOrders === 1 ? 'order needs' : 'orders need' ?> action</strong></span><a class="btn btn-primary btn-sm" href="manage_orders.php">Manage Orders <?= icon('arrow-right') ?></a></div>
 <?php endif; ?>
 
   <nav class="range-row" aria-label="Date range">
@@ -125,18 +125,17 @@ require __DIR__ . '/includes/header.php';
   </nav>
 
   <div class="stat-row">
-    <div class="stat-tile stat-hero"><span class="stat-label">Sales</span><strong class="stat-value"><?= formatPeso($sales) ?></strong><span class="stat-note"><?= h($ranges[$range]) ?></span></div>
-    <div class="stat-tile"><span class="stat-label">Orders</span><strong class="stat-value"><?= number_format($orderCount) ?></strong><span class="stat-note">Not counting cancelled</span></div>
-    <div class="stat-tile"><span class="stat-label">Average order</span><strong class="stat-value"><?= formatPeso($average) ?></strong><span class="stat-note">Sales ÷ orders</span></div>
-    <div class="stat-tile"><span class="stat-label">Pizzas sold</span><strong class="stat-value"><?= number_format($pizzasSold) ?></strong><span class="stat-note">Every pizza in those orders</span></div>
+    <div class="stat-tile stat-hero"><span class="stat-label">Sales</span><strong class="stat-value"><?= formatPeso($sales) ?></strong></div>
+    <div class="stat-tile"><span class="stat-label">Orders</span><strong class="stat-value"><?= number_format($orderCount) ?></strong></div>
+    <div class="stat-tile"><span class="stat-label">Average order</span><strong class="stat-value"><?= formatPeso($average) ?></strong></div>
+    <div class="stat-tile"><span class="stat-label">Pizzas sold</span><strong class="stat-value"><?= number_format($pizzasSold) ?></strong></div>
   </div>
 
-  <div class="dash-grid">
+  <div class="dash-grid<?= $range === 'today' ? ' single' : '' ?>">
+<?php if ($range !== 'today'): ?>
     <article class="dash-card dash-chart-card">
       <h2>Sales <?= !empty($byMonth) ? 'by month' : 'by day' ?></h2>
-<?php if ($range === 'today'): ?>
-      <p class="muted">Choose a longer range to see sales over time.</p>
-<?php elseif (!$chartMax): ?>
+<?php if (!$chartMax): ?>
       <p class="muted">No sales in this range yet.</p>
 <?php else: ?>
       <div class="col-chart" role="group" aria-label="Sales <?= !empty($byMonth) ? 'by month' : 'by day' ?>, <?= h(strtolower($ranges[$range])) ?>">
@@ -160,6 +159,7 @@ require __DIR__ . '/includes/header.php';
       </details>
 <?php endif; ?>
     </article>
+<?php endif; ?>
 
     <article class="dash-card">
       <h2>Orders by status</h2>
@@ -195,8 +195,8 @@ require __DIR__ . '/includes/header.php';
         <td class="items-cell"><?php foreach ($items[(int)$order['id']] ?? [] as $item): ?><span><?= (int)$item['quantity'] ?> × <?= h($item['name']) ?> <small>(<?= h($item['size']) ?>)</small></span><?php endforeach; ?></td>
         <td class="num"><?= $order['pizzas'] ?></td><td class="num"><?= h(formatPeso((float)$order['total'])) ?></td><td><span class="status-pill<?= $statusClass($order['status']) ?>"><?= h($order['status']) ?></span></td></tr>
 <?php endforeach; ?>
-    </tbody><tfoot><tr><th scope="row" colspan="4">Total for <?= $tableCounted ?> <?= $tableCounted === 1 ? 'order' : 'orders' ?> (cancelled not counted)</th><td class="num"><?= $tablePizzas ?></td><td class="num"><?= h(formatPeso($tableSales)) ?></td><td></td></tr></tfoot></table></div>
-<?php if (count($orders) === 500): ?><p class="muted small-print">Showing the newest 500 orders. Download the CSV for the same list in a spreadsheet.</p><?php endif; ?>
+    </tbody><tfoot><tr><th scope="row" colspan="4">Total</th><td class="num"><?= $tablePizzas ?></td><td class="num"><?= h(formatPeso($tableSales)) ?></td><td></td></tr></tfoot></table></div>
+<?php if (count($orders) === 500): ?><p class="muted small-print">Showing the newest 500 orders.</p><?php endif; ?>
 <?php endif; ?>
   </article>
 </div></section>

@@ -2030,6 +2030,9 @@ a, button {
   gap: 22px;
   align-items: start;
 }
+.dash-grid.single {
+  grid-template-columns: 1fr;
+}
 .dash-card {
   padding: 22px 24px;
   border: 1px solid var(--line);
